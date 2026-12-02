@@ -12,13 +12,12 @@ const FILLED = 1;
 const EMPTY = 2;
 
 // Tuning notes (measured on the practice set, grade-local --driver process):
-// line solving alone settles the two smallest puzzles; probing cracks most of
-// the rest, and depth-first search with probing at its shallow nodes finishes
-// the 40-50 tier. The budget below is sized so the whole set runs in roughly
-// half of the 60 s wall on this machine, leaving headroom for the grader's
-// slower container. The four 60-70 puzzles do not finish even at 1.5M line
-// solves with this approach (verified against the kit's reference search),
-// so their caps bound wasted work rather than chasing them.
+// probing plus depth-first search with probing at every node cracks the
+// small and medium tiers; the four 60-70 puzzles do not finish even at a
+// 1,500,000 line-solve budget with the kit reference's probing search
+// (~60 s each), so their caps bound wasted work rather than chasing them.
+// The budget below is sized so the whole set runs in roughly a third of the
+// 60 s wall on this machine, leaving headroom for the grader's container.
 const TOTAL_BUDGET = 900000;
 
 type Status = 'solved' | 'stuck' | 'contradiction' | 'budget';

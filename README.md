@@ -20,4 +20,11 @@ All budgets are counted in line solves — never in wall-clock time — and ever
 
 ## Local results (practice set, grade-local --driver process)
 
-House baseline (line-guess 1.0.0): 200,000 (2/10 solved). This solver: see STATUS.md.
+- House baseline (line-guess 1.0.0): **200,000** (2/10 solved: i001, i003).
+- This solver: **600,000** (6/10 solved: i001–i006; i007–i010 unsolved).
+- Runtime: ~21 s for the set on this machine (60 s wall); grade-local total 47 s
+  including the harness running the entry twice for the determinism check.
+- The four 60–70 puzzles do not finish even with the kit reference's
+  probing search at a 1,500,000 line-solve budget (~60 s each), so they are
+  out of reach for this approach inside the 60 s wall; their budget caps
+  bound wasted work instead of chasing them.
